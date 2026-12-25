@@ -1343,7 +1343,7 @@ public partial class App : Application
             _bar.ApplyBounds(rect);
         }
 
-        _bar.EnsureAboveTaskbar();
+        _bar.KeepInPlace();
     }
 
     private Native.RECT ComputeBarRect(TaskbarLayout layout)

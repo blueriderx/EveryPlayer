@@ -10,9 +10,9 @@ using EveryPlayer.Interop;
 namespace EveryPlayer;
 
 /// <summary>
-/// The mini player that sits on the taskbar. It is a separate borderless window owned by the taskbar window,
-/// which lets it drop behind full-screen apps together with it. The taskbar still climbs over the bar whenever it
-/// is activated, so the bar watches for that and goes back on top. It never takes keyboard focus, so using it does
+/// The mini player that sits on the taskbar. It is a separate borderless window owned by the taskbar window. The
+/// taskbar climbs over the bar whenever it is activated, so the bar watches for that and goes back on top. Behind a
+/// full-screen app the taskbar gives up being topmost but the bar would not, so the bar hides for that time. It never takes keyboard focus, so using it does
 /// not pull you out of the app you are working in.
 /// </summary>
 public partial class BarWindow : Window
@@ -26,7 +26,9 @@ public partial class BarWindow : Window
     private readonly Native.WinEventProc _foregroundChanged; // held here: Windows keeps only a raw pointer to it
     private IntPtr _hwnd;
     private IntPtr _taskbar;
+    private readonly FullScreen _fullScreen = new();
     private IntPtr _foregroundHook;
+    private WindowFollower? _follower;
     private string? _notice;
 
     private bool _compact;
@@ -39,7 +41,7 @@ public partial class BarWindow : Window
     {
         _app = app;
         InitializeComponent();
-        _foregroundChanged = (_, _, _, _, _, _, _) => EnsureAboveTaskbar();
+        _foregroundChanged = (_, _, _, _, _, _, _) => KeepInPlace();
 
         _noticeTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.6) };
         _noticeTimer.Tick += (_, _) =>
@@ -58,6 +60,7 @@ public partial class BarWindow : Window
                 _foregroundHook = IntPtr.Zero;
             }
 
+            _follower?.Dispose();
             _noticeTimer.Stop();
             _app.StateChanged -= UpdateState;
             _app.Tick -= UpdateProgress;
@@ -108,17 +111,37 @@ public partial class BarWindow : Window
 
         _foregroundHook = Native.SetWinEventHook(Native.EVENT_SYSTEM_FOREGROUND, Native.EVENT_SYSTEM_FOREGROUND,
             IntPtr.Zero, _foregroundChanged, 0, 0, Native.WINEVENT_OUTOFCONTEXT);
-        EnsureAboveTaskbar();
+        _follower = new WindowFollower(_hwnd, taskbar);
+        KeepInPlace();
+    }
+
+    /// <summary>Makes way for a full-screen app, and otherwise keeps the bar in front of the taskbar.</summary>
+    internal void KeepInPlace()
+    {
+        if (_hwnd == IntPtr.Zero)
+        {
+            return;
+        }
+
+        var visibility = _fullScreen.Covers(_taskbar) ? Visibility.Hidden : Visibility.Visible;
+        if (Visibility != visibility)
+        {
+            Visibility = visibility;
+        }
+
+        if (visibility == Visibility.Visible)
+        {
+            EnsureAboveTaskbar();
+        }
     }
 
     /// <summary>
     /// Puts the bar back directly above the taskbar when the taskbar has climbed over it. Not higher than that,
     /// so menus and previews of the taskbar still open in front of the bar.
     /// </summary>
-    internal void EnsureAboveTaskbar()
+    private void EnsureAboveTaskbar()
     {
-        // While a full-screen app is in front the taskbar is not topmost; the bar stays down there with it.
-        if (_hwnd == IntPtr.Zero || (Native.GetWindowLong(_taskbar, Native.GWL_EXSTYLE) & Native.WS_EX_TOPMOST) == 0
+        if ((Native.GetWindowLong(_taskbar, Native.GWL_EXSTYLE) & Native.WS_EX_TOPMOST) == 0
             || !IsBelowTaskbar())
         {
             return;
