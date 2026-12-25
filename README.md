@@ -143,3 +143,8 @@ $env:EVERYPLAYER_STORE_DIR = "$PWD\store\listing"; dotnet test tests\EveryPlayer
 - [FFmpegInteropX](https://github.com/ffmpeginteropx/FFmpegInteropX) (Apache 2.0)
 - [TagLib#](https://github.com/mono/taglib-sharp) (LGPL 2.1)
 - [Microsoft WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2) (BSD 3-Clause)
+
+## 기여자
+
+- [blueriderx](https://github.com/blueriderx)
+- [Claude](https://claude.com/claude-code) (Anthropic의 AI)
