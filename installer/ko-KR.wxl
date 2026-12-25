@@ -1,0 +1,9 @@
+<WixLocalization Culture="ko-KR" Language="1042" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="PackageLanguage" Value="1042" />
+  <String Id="PackageCodepage" Value="949" />
+  <String Id="ProductName" Value="모든 플레이어" />
+  <String Id="PackageDescription" Value="모든 플레이어 설치" />
+  <String Id="NewerInstalled" Value="더 새로운 버전의 모든 플레이어가 이미 설치되어 있습니다." />
+  <String Id="ShortcutDescription" Value="작업표시줄에서 조작하는 음악·영상·라디오 플레이어" />
+  <String Id="LaunchAfterSetup" Value="모든 플레이어 실행" />
+</WixLocalization>

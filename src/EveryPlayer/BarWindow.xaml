@@ -1,0 +1,91 @@
+<Window x:Class="EveryPlayer.BarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:EveryPlayer"
+        Title="{l:Tr AppName}"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" ShowActivated="False" Topmost="True" ResizeMode="NoResize"
+        Focusable="False" AllowDrop="True" UseLayoutRounding="True"
+        FontFamily="{StaticResource UiFont}">
+    <!-- The almost-invisible background makes the whole strip catch the mouse (a fully transparent pixel would not). -->
+    <Grid x:Name="Root" Background="#01808080">
+        <Border Margin="0,4" CornerRadius="6">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsMouseOver, ElementName=Root}" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource Pressed}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+        </Border>
+
+        <Grid Margin="6,0,4,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Cover + titles: click opens the playlist, dragging moves the bar along the taskbar. -->
+            <Grid x:Name="InfoArea" Background="Transparent" ToolTipService.Placement="Top" ToolTipService.ShowDuration="20000"
+                  MouseLeftButtonDown="Info_MouseLeftButtonDown" MouseMove="Info_MouseMove"
+                  MouseLeftButtonUp="Info_MouseLeftButtonUp" LostMouseCapture="Info_LostMouseCapture">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border x:Name="CoverPart" Width="32" Height="32" CornerRadius="4" Background="{DynamicResource Hover}"
+                        VerticalAlignment="Center">
+                    <Grid>
+                        <TextBlock Text="&#xEC4F;" FontFamily="{StaticResource IconFont}" FontSize="15"
+                                   Foreground="{DynamicResource FgDim}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Border x:Name="CoverHost" CornerRadius="5" Visibility="Collapsed" />
+                        <l:SpectrumView x:Name="Effects" Visibility="Collapsed" />
+                    </Grid>
+                </Border>
+
+                <Grid x:Name="TextPart" Grid.Column="1" Margin="8,0,6,0" VerticalAlignment="Center">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <!-- A canvas lets the title be longer than the room for it, and move. -->
+                    <Canvas x:Name="TitleRoom" ClipToBounds="True" Height="{Binding ActualHeight, ElementName=TitleText}">
+                        <TextBlock x:Name="TitleText" FontSize="12" Foreground="{DynamicResource Fg}" TextTrimming="CharacterEllipsis">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform x:Name="TitleShift" />
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </Canvas>
+                    <TextBlock x:Name="SubText" Grid.Row="1" FontSize="11"
+                               Foreground="{DynamicResource FgDim}" TextTrimming="CharacterEllipsis" />
+                    <Grid x:Name="ProgressRail" Grid.Row="2" Height="2" Margin="0,3,0,0">
+                        <Border Background="{DynamicResource Rail}" CornerRadius="1" />
+                        <Border x:Name="ProgressFill" Width="0" HorizontalAlignment="Left"
+                                Background="{DynamicResource AccentFill}" CornerRadius="1" />
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <StackPanel x:Name="ButtonPart" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="ShuffleButton" Style="{StaticResource IconButton}" Width="26" FontSize="12" Content="&#xE8B1;"
+                        ToolTip="{l:Tr ShuffleOff}" Click="Shuffle_Click" />
+                <Button x:Name="PrevButton" Style="{StaticResource IconButton}" Width="28" Content="&#xE892;"
+                        ToolTip="{l:Tr Previous}" Click="Prev_Click" />
+                <Button x:Name="PlayButton" Style="{StaticResource IconButton}" Width="28" FontSize="16"
+                        Content="&#xF5B0;" Foreground="{DynamicResource Accent}" ToolTip="{l:Tr Play}" Click="Play_Click" />
+                <Button x:Name="NextButton" Style="{StaticResource IconButton}" Width="28" Content="&#xE893;"
+                        ToolTip="{l:Tr Next}" Click="Next_Click" />
+                <Button x:Name="RepeatButton" Style="{StaticResource IconButton}" Width="26" FontSize="12" Content="&#xE8EE;"
+                        ToolTip="{l:Tr RepeatOff}" Click="Repeat_Click" />
+                <Button x:Name="OpenButton" Style="{StaticResource IconButton}" Content="&#xE838;" Visibility="Collapsed"
+                        ToolTip="{l:Tr OpenFiles}" AutomationProperties.Name="{l:Tr OpenFiles}" Click="Open_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

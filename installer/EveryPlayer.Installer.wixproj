@@ -1,0 +1,22 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+
+  <PropertyGroup>
+    <OutputName>EveryPlayer-Setup-$(Version)</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <!-- build.ps1 builds each language with the same product code, then merges them into one package. -->
+    <Cultures Condition="'$(Cultures)' == ''">en-US</Cultures>
+    <ProductCode Condition="'$(ProductCode)' == ''">*</ProductCode>
+    <Compression Condition="'$(Compression)' == ''">high</Compression>
+    <PublishDir Condition="'$(PublishDir)' == ''">$(MSBuildThisFileDirectory)obj\app\</PublishDir>
+    <DefineConstants>ProductVersion=$(Version);PublishDir=$(PublishDir);ProductCode=$(ProductCode);Compression=$(Compression)</DefineConstants>
+    <!-- 38/64/91 assume a per-machine or roaming layout; 61 objects to reinstalling the same version. Both are by design. -->
+    <SuppressIces>ICE38;ICE61;ICE64;ICE91</SuppressIces>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.2" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="5.0.2" />
+  </ItemGroup>
+
+</Project>

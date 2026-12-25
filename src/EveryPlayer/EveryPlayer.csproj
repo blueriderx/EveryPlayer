@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <AssemblyTitle>EveryPlayer</AssemblyTitle>
+    <Description>Music and video player on the taskbar</Description>
+    <SatelliteResourceLanguages>ko</SatelliteResourceLanguages>
+    <!-- This is a WPF app: DPI awareness comes from app.manifest, not from the Windows Forms bootstrap. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Windows Forms is only here for the tray icon; keep its namespaces out of the WPF code. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\FileIcons\*.ico" />
+    <Resource Include="..\..\docs\kakao.jpg;..\..\docs\toss.jpg" Link="Assets\%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="EveryPlayer.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- For YouTube's own player. The browser it needs is part of Windows 11 and of every up-to-date Windows 10. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EveryPlayer.Core\EveryPlayer.Core.csproj" />
+  </ItemGroup>
+
+  <!-- The packages also bring import libraries and documentation along, which nobody needs next to the program. -->
+  <Target Name="LeaveOutDeveloperFiles" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.lib' or '%(Extension)' == '.xml'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

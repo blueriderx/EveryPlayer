@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>EveryPlayer</value></data>
+  <data name="Description" xml:space="preserve"><value>Music, video and radio on the taskbar</value></data>
+  <data name="ExplorerPlay" xml:space="preserve"><value>Play with EveryPlayer</value></data>
+  <data name="ExplorerPlayNext" xml:space="preserve"><value>Play next in EveryPlayer</value></data>
+  <data name="ExplorerAdd" xml:space="preserve"><value>Add to EveryPlayer playlist</value></data>
+</root>

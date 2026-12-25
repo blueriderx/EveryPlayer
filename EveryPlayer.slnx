@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EveryPlayer.Core/EveryPlayer.Core.csproj" />
+    <Project Path="src/EveryPlayer/EveryPlayer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EveryPlayer.Tests/EveryPlayer.Tests.csproj" />
+  </Folder>
+</Solution>

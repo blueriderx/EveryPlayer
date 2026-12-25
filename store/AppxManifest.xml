@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:uap2="http://schemas.microsoft.com/appx/manifest/uap/windows10/2"
+         xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+         xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap uap2 uap3 desktop rescap">
+
+  <!-- Name, Publisher and PublisherDisplayName are assigned by Partner Center (product 9N933W2KGWZT); build.ps1 sets Version. -->
+  <Identity Name="blueriderx.EveryPlayer" Publisher="CN=254EBF17-2A6F-442A-8AC0-5A78D291BE85" Version="0.0.0.0" ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>ms-resource:AppName</DisplayName>
+    <PublisherDisplayName>Everyleaf</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-US" />
+    <Resource Language="ko-KR" />
+  </Resources>
+
+  <Applications>
+    <Application Id="EveryPlayer" Executable="EveryPlayer.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="ms-resource:AppName" Description="ms-resource:Description" BackgroundColor="transparent"
+                          Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <!-- Must match Autostart.StartupTaskId. Off until the user turns it on in the menu. -->
+        <desktop:Extension Category="windows.startupTask" Executable="EveryPlayer.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="EveryPlayerStartup" Enabled="false" DisplayName="ms-resource:AppName" />
+        </desktop:Extension>
+        <!-- One association per format, so each has its own icon. build.ps1 repeats this one for every file in
+             Assets\FileIcons. Never rename them: Windows remembers a user's default player by this name. The verbs
+             show in Explorer on files whose default player is EveryPlayer; "Player" passes the whole selection at once. -->
+        <uap3:Extension Category="windows.fileTypeAssociation">
+          <uap3:FileTypeAssociation Name="everyplayer.mp3" Parameters="&quot;%1&quot;">
+            <uap:Logo>Assets\FileTypes\mp3.png</uap:Logo>
+            <uap2:SupportedVerbs>
+              <uap3:Verb Id="play" MultiSelectModel="Player" Parameters="&quot;%1&quot;">ms-resource:ExplorerPlay</uap3:Verb>
+              <uap3:Verb Id="playnext" MultiSelectModel="Player" Parameters="--play-next &quot;%1&quot;">ms-resource:ExplorerPlayNext</uap3:Verb>
+              <uap3:Verb Id="addtolist" MultiSelectModel="Player" Parameters="--add &quot;%1&quot;">ms-resource:ExplorerAdd</uap3:Verb>
+            </uap2:SupportedVerbs>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.mp3</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap3:FileTypeAssociation>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

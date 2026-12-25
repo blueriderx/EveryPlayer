@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>모든 플레이어</value></data>
+  <data name="Description" xml:space="preserve"><value>작업표시줄에서 조작하는 음악·영상·라디오 플레이어</value></data>
+  <data name="ExplorerPlay" xml:space="preserve"><value>모든 플레이어로 재생</value></data>
+  <data name="ExplorerPlayNext" xml:space="preserve"><value>모든 플레이어에서 다음에 재생</value></data>
+  <data name="ExplorerAdd" xml:space="preserve"><value>모든 플레이어 재생목록에 추가</value></data>
+</root>

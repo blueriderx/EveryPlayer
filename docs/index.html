@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모든 플레이어 (EveryPlayer): 작업표시줄 플레이어 / Taskbar player</title>
+<meta name="description" content="음악, 영상, 인터넷 라디오, 유튜브를 Windows 작업표시줄에서 바로 재생하는 플레이어. Music, videos, radio and YouTube on your Windows taskbar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="모든 플레이어 (EveryPlayer)">
+<meta property="og:description" content="작업표시줄에서 바로 재생. Play it all, right on the taskbar.">
+<meta property="og:url" content="https://blueriderx.github.io/EveryPlayer/">
+<meta property="og:image" content="https://blueriderx.github.io/EveryPlayer/ko-1-playlist-dark.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* The page has the color of the taskbar in the picture, so the picture's taskbar runs on into the page. */
+  :root { color-scheme: light dark; --bar: #eef3f9; --ink: #1b233a; --dim: #505a70; --line: #cbd5e3; --accent: #0067b8; --on-accent: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --bar: #1c2026; --ink: #f2f4f8; --dim: #a9b2c0; --line: #3a414c; --accent: #76b9ed; --on-accent: #10202e; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bar); color: var(--ink); font: 1rem/1.7 "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", system-ui, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  nav, .text { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+  nav { padding-block: .75rem; display: flex; gap: 1.25rem; }
+  .shot { display: block; width: 100%; max-width: 72rem; height: auto; margin: 0 auto; }
+  h1 { font-size: 2.75rem; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; margin: 2.5rem 0 .75rem; }
+  h2 { font-size: 1.35rem; font-weight: 600; margin: 3rem 0 .75rem; }
+  .lead { font-size: 1.2rem; max-width: 36rem; margin: 0 0 1.75rem; }
+  .get { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .get a { padding: .65rem 1.2rem; border-radius: 6px; border: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .get a:first-child { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .note { color: var(--dim); font-size: .95rem; max-width: 40rem; }
+  dl { display: grid; grid-template-columns: minmax(10rem, max-content) 1fr; gap: .5rem 2rem; margin: 0; }
+  dt { font-weight: 600; }
+  dd { margin: 0; color: var(--dim); }
+  footer { margin: 3.5rem 0 4rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .qrs { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  .qrs figure { margin: 0; text-align: center; }
+  .qrs img { display: block; border-radius: 8px; }
+  .phone { display: none; }
+  @media (hover: none) and (pointer: coarse) { .phone { display: block; } .desk { display: none; } } /* a phone cannot scan its own screen */
+  main { scroll-margin-top: 100vh; } /* #ko and #en pick the language; stay at the top */
+  [data-lang=ko] #en, [data-lang=en] #ko { display: none; }
+  @media (max-width: 40rem) {
+    .shot { aspect-ratio: .62; object-fit: cover; object-position: 96.8% 0; } /* only the player */
+    h1 { font-size: 2.2rem; }
+    dl { display: block; }
+    dd { margin-bottom: .75rem; }
+  }
+</style>
+<script>
+  // One language at a time: #ko or #en, otherwise the browser's language.
+  const setLang = () => { const h = location.hash.slice(1), l = h === 'ko' || h === 'en' ? h : navigator.language.startsWith('ko') ? 'ko' : 'en'; document.documentElement.dataset.lang = l; document.documentElement.lang = l; };
+  setLang(); addEventListener('hashchange', setLang);
+</script>
+</head>
+<body>
+<nav><a href="#ko" lang="ko">한국어</a><a href="#en" lang="en">English</a></nav>
+
+<main id="ko" lang="ko">
+<picture>
+  <source srcset="ko-1-playlist-dark.jpg" media="(prefers-color-scheme: dark)">
+  <img class="shot" src="ko-2-playlist-light.jpg" width="1920" height="1080" loading="lazy" alt="작업표시줄 오른쪽에 붙은 모든 플레이어와 그 위에 열린 재생목록">
+</picture>
+<div class="text">
+<h1>모든 플레이어</h1>
+<p class="lead">음악, 영상, 인터넷 라디오, 유튜브를 작업표시줄에서 바로 재생하고, 넘기고, 음량을 조절하는 플레이어입니다. 앱에는 광고도 계정도 없습니다.</p>
+<div class="get">
+  <a href="https://apps.microsoft.com/detail/9N933W2KGWZT">Microsoft Store에서 받기</a>
+</div>
+<p class="note">Windows 10(2004 이상)과 Windows 11 64비트용입니다. 스토어 등록을 준비하고 있어, 공개되기 전에는 스토어 페이지가 열리지 않습니다.</p>
+
+<h2>사용법</h2>
+<dl>
+  <dt>제목이나 커버 클릭</dt><dd>플레이어 창을 열고 닫습니다.</dd>
+  <dt>마우스 휠</dt><dd>플레이어 위에서 돌리면 음량이 바뀝니다.</dd>
+  <dt>제목을 좌우로 끌기</dt><dd>작업표시줄에서 위치를 옮깁니다.</dd>
+  <dt>파일, 폴더, 유튜브 링크 끌어다 놓기</dt><dd>재생목록에 추가합니다.</dd>
+  <dt>폴더 탭</dt><dd>PC의 폴더를 골라 바로 듣습니다.</dd>
+  <dt>스트리밍 탭</dt><dd>인터넷 라디오를 찾고 유튜브 링크를 재생합니다.</dd>
+  <dt>우클릭</dt><dd>파일 열기, 플레이어 크기, 설정 메뉴를 엽니다.</dd>
+  <dt>키보드 미디어 키</dt><dd>재생, 일시정지, 이전 곡, 다음 곡에 씁니다.</dd>
+</dl>
+
+<h2>지원 형식</h2>
+<p>mp3, flac, wav, m4a, ogg, opus, ape, dsf, mp4, mkv, webm, avi 등 60가지가 넘는 형식을 추가 코덱 없이 재생합니다.</p>
+
+<h2>☕ 커피 한 잔 후원하기</h2>
+<p class="phone"><a href="https://qr.kakaopay.com/2810060111426499510029069c402730">카카오페이로 후원</a></p>
+<div class="desk">
+<p>휴대폰 카메라로 찍어 주세요.</p>
+<div class="qrs">
+  <figure><img src="kakao.jpg" width="180" height="180" loading="lazy" alt="카카오페이 후원 QR 코드"><figcaption>카카오페이</figcaption></figure>
+  <figure><img src="toss.jpg" width="180" height="180" loading="lazy" alt="토스 후원 QR 코드"><figcaption>토스</figcaption></figure>
+</div>
+</div>
+
+<footer>
+  <a href="privacy.html#ko">개인정보처리방침</a>
+  <a href="https://github.com/blueriderx/EveryPlayer">GitHub 소스 코드</a>
+  <a href="mailto:blueridedmin@gmail.com">문의: blueridedmin@gmail.com</a>
+</footer>
+</div>
+</main>
+
+<main id="en" lang="en">
+<picture>
+  <source srcset="en-1-playlist-dark.jpg" media="(prefers-color-scheme: dark)">
+  <img class="shot" src="en-2-playlist-light.jpg" width="1920" height="1080" loading="lazy" alt="EveryPlayer on the right of the taskbar with its playlist open above it">
+</picture>
+<div class="text">
+<h1>EveryPlayer</h1>
+<p class="lead">Music, videos, internet radio and YouTube on your taskbar: play, skip and change the volume without opening a window. The app has no ads and no accounts.</p>
+<div class="get">
+  <a href="https://apps.microsoft.com/detail/9N933W2KGWZT">Get it from the Microsoft Store</a>
+</div>
+<p class="note">For 64-bit Windows 10 (version 2004 or later) and Windows 11. The Store page opens once the app has been published there; this is being prepared.</p>
+
+<h2>How to use it</h2>
+<dl>
+  <dt>Click the title or cover</dt><dd>Opens and closes the player window.</dd>
+  <dt>Mouse wheel</dt><dd>Changes the volume when the pointer is over the player.</dd>
+  <dt>Drag the title sideways</dt><dd>Moves the player along the taskbar.</dd>
+  <dt>Drop files, folders or YouTube links</dt><dd>Adds them to the playlist.</dd>
+  <dt>Folders tab</dt><dd>Pick any folder on your PC and listen.</dd>
+  <dt>Streaming tab</dt><dd>Finds internet radio stations and plays YouTube links.</dd>
+  <dt>Right-click</dt><dd>Opens the menu with Open files, player size and settings.</dd>
+  <dt>Keyboard media keys</dt><dd>Play, pause, previous and next.</dd>
+</dl>
+
+<h2>Supported formats</h2>
+<p>Plays more than 60 formats without extra codecs, including mp3, flac, wav, m4a, ogg, opus, ape, dsf, mp4, mkv, webm and avi.</p>
+
+<h2>☕ Support</h2>
+<p><a href="https://buymeacoffee.com/blueriderxm">Buy me a coffee</a></p>
+
+<footer>
+  <a href="privacy.html#en">Privacy policy</a>
+  <a href="https://github.com/blueriderx/EveryPlayer">Source code on GitHub</a>
+  <a href="mailto:blueridedmin@gmail.com">Contact: blueridedmin@gmail.com</a>
+</footer>
+</div>
+</main>
+</body>
+</html>

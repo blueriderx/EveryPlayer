@@ -1,0 +1,9 @@
+<WixLocalization Culture="en-US" Language="1033" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="PackageLanguage" Value="1033" />
+  <String Id="PackageCodepage" Value="1252" />
+  <String Id="ProductName" Value="EveryPlayer" />
+  <String Id="PackageDescription" Value="EveryPlayer setup" />
+  <String Id="NewerInstalled" Value="A newer version of EveryPlayer is already installed." />
+  <String Id="ShortcutDescription" Value="Music, video and radio on the taskbar" />
+  <String Id="LaunchAfterSetup" Value="Start EveryPlayer" />
+</WixLocalization>

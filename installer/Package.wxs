@@ -1,0 +1,90 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <!-- Per-user: no administrator prompt. Never change UpgradeCode, it is what makes upgrades replace the old version. -->
+  <Package Name="!(loc.ProductName)" Manufacturer="EveryPlayer" Version="$(ProductVersion)" Language="!(loc.PackageLanguage)" Codepage="!(loc.PackageCodepage)"
+           ProductCode="$(ProductCode)" Scope="perUser" UpgradeCode="5B0E7C1A-3C64-4C0B-9C57-2F6B4D1E8A93" Compressed="yes">
+
+    <SummaryInformation Description="!(loc.PackageDescription)" Codepage="!(loc.PackageCodepage)" />
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="!(loc.NewerInstalled)" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="$(Compression)" />
+
+    <Icon Id="AppIcon" SourceFile="..\src\EveryPlayer\Assets\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+
+    <!-- Remembers a folder chosen earlier, so an upgrade lands in the same place. -->
+    <Property Id="PREVIOUSEXE" Secure="yes">
+      <RegistrySearch Id="FindExe" Root="HKCU" Key="Software\EveryPlayer" Name="ExePath" Type="raw" />
+    </Property>
+    <Property Id="INSTALLFOLDER" Secure="yes">
+      <RegistrySearch Id="FindFolder" Root="HKCU" Key="Software\EveryPlayer" Name="InstallFolder" Type="raw" />
+    </Property>
+
+    <!-- Up to 1.1.1 the program was called TaskPlayer. The old one has to be closed too; its successor takes over its data (FormerName.cs). -->
+    <Property Id="FORMEREXE" Secure="yes">
+      <RegistrySearch Id="FindFormerExe" Root="HKCU" Key="Software\TaskPlayer" Name="ExePath" Type="raw" />
+    </Property>
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="EveryPlayer" />
+      </Directory>
+    </StandardDirectory>
+
+    <ComponentGroup Id="App" Directory="INSTALLFOLDER">
+      <Component Id="MainExe">
+        <File Id="EveryPlayerExe" Source="$(PublishDir)EveryPlayer.exe" KeyPath="yes" />
+        <RegistryValue Root="HKCU" Key="Software\EveryPlayer" Name="ExePath" Type="string" Value="[#EveryPlayerExe]" />
+        <RegistryValue Root="HKCU" Key="Software\EveryPlayer" Name="InstallFolder" Type="string" Value="[INSTALLFOLDER]" />
+        <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
+      </Component>
+      <Component Id="Marker">
+        <File Source="installed.marker" KeyPath="yes" />
+      </Component>
+      <Component Id="StartMenu">
+        <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="!(loc.ProductName)"
+                  Description="!(loc.ShortcutDescription)" Target="[INSTALLFOLDER]EveryPlayer.exe" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+        <RegistryValue Root="HKCU" Key="Software\EveryPlayer" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Files Include="$(PublishDir)*.dll" />
+    </ComponentGroup>
+
+    <Feature Id="Main" Title="EveryPlayer">
+      <ComponentGroupRef Id="App" />
+    </Feature>
+
+    <!-- Upgrade or repair: close the running player (it saves its state) before Windows checks for files in use. -->
+    <CustomAction Id="StopRunningPlayer" Property="PREVIOUSEXE" ExeCommand="--exit" Execute="immediate" Return="ignore" />
+    <CustomAction Id="StopFormerPlayer" Property="FORMEREXE" ExeCommand="--exit" Execute="immediate" Return="ignore" />
+    <!-- Real uninstall only: also takes back the "start with Windows" entry, the file types and the Explorer entries. -->
+    <CustomAction Id="CleanUpPlayer" Property="PREVIOUSEXE" ExeCommand="--uninstall" Execute="immediate" Return="ignore" />
+    <!-- File types and Explorer entries. The player writes them itself (ShellRegistration.cs) and takes them back in CleanUpPlayer. -->
+    <CustomAction Id="RegisterPlayer" FileRef="EveryPlayerExe" ExeCommand="--register" Execute="immediate" Impersonate="yes" Return="ignore" />
+    <CustomAction Id="LaunchPlayer" FileRef="EveryPlayerExe" ExeCommand="" Execute="immediate" Impersonate="yes" Return="asyncNoWait" />
+
+    <InstallExecuteSequence>
+      <Custom Action="StopRunningPlayer" Before="InstallValidate"
+              Condition="PREVIOUSEXE AND NOT UPGRADINGPRODUCTCODE AND NOT (REMOVE~=&quot;ALL&quot;)" />
+      <Custom Action="StopFormerPlayer" Before="StopRunningPlayer" Condition="FORMEREXE AND NOT Installed" />
+      <Custom Action="CleanUpPlayer" Before="StopRunningPlayer"
+              Condition="PREVIOUSEXE AND REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="RegisterPlayer" After="InstallFinalize" Condition="NOT (REMOVE~=&quot;ALL&quot;)" />
+    </InstallExecuteSequence>
+
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="!(loc.LaunchAfterSetup)" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+
+    <!-- Drawn by tools\make-installer-art.ps1 -->
+    <WixVariable Id="WixUIDialogBmp" Value="dialog.bmp" />
+    <WixVariable Id="WixUIBannerBmp" Value="banner.bmp" />
+
+    <!-- Standard folder-selection wizard, minus the licence page. -->
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="5" Condition="NOT Installed" />
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="5" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchPlayer" Order="1"
+               Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed" />
+    </UI>
+  </Package>
+</Wix>
