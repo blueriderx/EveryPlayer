@@ -46,6 +46,7 @@ public sealed partial class PlayerWindow : Window
     private SettingsView _settingsView;
     private EqualizerView _equalizerView;
     private TagView _tagView;
+    private LicenseView _licenseView;
     private readonly VideoView? _video;
     private PlayerPage _page;
     private bool _wide;
@@ -495,15 +496,18 @@ public sealed partial class PlayerWindow : Window
         ShowSettings(true);
     }
 
-    [System.Diagnostics.CodeAnalysis.MemberNotNull(nameof(_settingsView), nameof(_equalizerView), nameof(_tagView))]
+    [System.Diagnostics.CodeAnalysis.MemberNotNull(nameof(_settingsView), nameof(_equalizerView), nameof(_tagView), nameof(_licenseView))]
     private void CreateViews()
     {
         _settingsView = new SettingsView(_app);
         _settingsView.Closed += () => ShowSettings(false);
+        _settingsView.LicensesWanted += OpenLicenses;
         _equalizerView = new EqualizerView(_app);
         _equalizerView.Closed += () => ShowSettings(false);
         _tagView = new TagView(_app);
         _tagView.Closed += () => ShowSettings(false);
+        _licenseView = new LicenseView();
+        _licenseView.Closed += OpenSettings;
         CreateMenus();
     }
 
@@ -548,6 +552,13 @@ public sealed partial class PlayerWindow : Window
     internal void OpenEqualizer()
     {
         SettingsHost.Content = _equalizerView;
+        ShowSettings(true);
+    }
+
+    internal void OpenLicenses()
+    {
+        _licenseView.Open();
+        SettingsHost.Content = _licenseView;
         ShowSettings(true);
     }
 
@@ -958,7 +969,15 @@ public sealed partial class PlayerWindow : Window
         {
             if (e.Key == Key.Escape)
             {
-                ShowSettings(false);
+                if (ReferenceEquals(SettingsHost.Content, _licenseView))
+                {
+                    OpenSettings(); // back to where it was opened
+                }
+                else
+                {
+                    ShowSettings(false);
+                }
+
                 e.Handled = true;
             }
 

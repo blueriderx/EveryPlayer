@@ -71,6 +71,7 @@ internal sealed class SettingsView : UserControl
         Section(page, S.SectionAbout, Row($"{S.AppName} {version}", S.Credits, null),
             Row(S.AboutPage, null, Command(S.OpenPage, () => App.OpenPage(""))),
             Row(S.PrivacyPage, null, Command(S.OpenPage, () => App.OpenPage("privacy.html"))),
+            Row(S.Licenses, S.LicensesHelp, Command(S.OpenPage, () => LicensesWanted?.Invoke())),
             S.Korean
                 ? Tall(S.Coffee, () => S.CoffeeHelp, new StackPanel { Orientation = Orientation.Horizontal, Children = { Code(S.KakaoPay, "kakao"), Code(S.Toss, "toss") } })
                 : Row(S.Coffee, S.CoffeeHelp, Command("Buy me a coffee", () => App.OpenAddress("https://buymeacoffee.com/blueriderxm"))));
@@ -96,6 +97,8 @@ internal sealed class SettingsView : UserControl
     }
 
     public event Action? Closed;
+
+    public event Action? LicensesWanted;
 
     internal ScrollViewer Viewer { get; }
 

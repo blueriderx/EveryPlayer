@@ -1,5 +1,5 @@
 ﻿THIRD-PARTY NOTICES
-for EveryPlayer (모든 플레이어) 1.1.1
+for EveryPlayer (모든 플레이어)
 
 EveryPlayer itself is under the MIT License (see LICENSE):
 https://github.com/blueriderx/EveryPlayer

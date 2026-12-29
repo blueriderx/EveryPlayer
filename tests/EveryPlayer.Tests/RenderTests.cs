@@ -393,6 +393,9 @@ public class RenderTests
         shot(400, 760, "tags-small");
         view.Fill([tags, tags with { Title = "x", Artist = "y", Year = 1999 }]);
         shot(1100, 760, "tags-several-wide");
+        window.OpenLicenses();
+        shot(400, 680, "licenses-small");
+        shot(1100, 760, "licenses-wide");
         window.OpenSettings();
         window.ShowSettings(false);
 

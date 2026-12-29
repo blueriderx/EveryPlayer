@@ -29,6 +29,22 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Inside the program for the settings screen, and as files next to it in the installer and the Store package. -->
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="LICENSE.txt" />
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.txt" LogicalName="THIRD-PARTY-NOTICES.txt" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SelfContained)' == 'true'">
+    <None Include="..\..\LICENSE" Link="LICENSE.txt" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+  <!-- The runtime comes with the SDK, so its version changes unnoticed. LicenseTests checks the packages. -->
+  <Target Name="CheckRuntimeNotice" BeforeTargets="PrepareForPublish" Condition="'$(SelfContained)' == 'true'">
+    <Error Condition="!$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\..\THIRD-PARTY-NOTICES.txt').Contains('.NET Runtime $(BundledNETCoreAppPackageVersion):'))"
+           Text="THIRD-PARTY-NOTICES.txt does not name .NET Runtime $(BundledNETCoreAppPackageVersion), which is about to be shipped. Update its .NET sections." />
+  </Target>
+
+  <ItemGroup>
     <!-- For YouTube's own player. The browser it needs is part of Windows 11 and of every up-to-date Windows 10. -->
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
   </ItemGroup>

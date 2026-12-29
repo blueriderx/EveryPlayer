@@ -229,6 +229,8 @@ public static class S
     public static string SectionTaskbar => T("작업표시줄", "Taskbar");
     public static string AboutPage => T("앱 소개", "About this app");
     public static string PrivacyPage => T("개인정보처리방침", "Privacy policy");
+    public static string Licenses => T("라이선스", "Licenses");
+    public static string LicensesHelp => T("앱과 구성 요소의 라이선스 전문", "Of the app and its components, in full");
     public static string OpenPage => T("보기", "Open");
     public static string Coffee => T("☕ 커피 한 잔 후원하기", "☕ Support");
     public static string CoffeeHelp => T("휴대폰 카메라로 찍어 주세요", "If you like the app, you can buy me a coffee");

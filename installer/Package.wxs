@@ -47,6 +47,7 @@
         <RegistryValue Root="HKCU" Key="Software\EveryPlayer" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
       </Component>
       <Files Include="$(PublishDir)*.dll" />
+      <Files Include="$(PublishDir)*.txt" />
     </ComponentGroup>
 
     <Feature Id="Main" Title="EveryPlayer">
