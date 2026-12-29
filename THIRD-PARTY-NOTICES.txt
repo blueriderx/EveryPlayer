@@ -4,8 +4,9 @@ for EveryPlayer (모든 플레이어) 1.1.1
 EveryPlayer itself is under the MIT License (see LICENSE):
 https://github.com/blueriderx/EveryPlayer
 
-It includes the components below, each under its own license. The source code
-of each component is available at the address given with it.
+It includes the components below, each under its own license. "Source" is
+the address of its source code, "Package" that of a component which Microsoft
+publishes only as a package.
 
   1. FFmpeg 8.1.2: LGPL-2.1-or-later
   2. TagLib# 2.3.0: LGPL-2.1-only
@@ -1787,7 +1788,7 @@ Apache License
 ==============================================================================
 
 License:  BSD-3-Clause
-Source:   https://www.nuget.org/packages/Microsoft.Web.WebView2
+Package:  https://www.nuget.org/packages/Microsoft.Web.WebView2
 
 ------------------------------------------------------------------------------
 
@@ -2016,7 +2017,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ==============================================================================
 
 License:  Microsoft Windows SDK license
-Source:   https://www.nuget.org/packages/Microsoft.Windows.SDK.NET.Ref
+Package:  https://www.nuget.org/packages/Microsoft.Windows.SDK.NET.Ref
 
 ------------------------------------------------------------------------------
 
