@@ -151,7 +151,7 @@ $env:EVERYPLAYER_STORE_DIR = "$PWD\store\listing"; dotnet test tests\EveryPlayer
 
 ## 라이선스
 
-이 저장소의 코드는 [MIT 라이선스](LICENSE)입니다. 아래 구성 요소에는 각자의 라이선스가 적용됩니다.
+이 저장소의 코드는 [MIT 라이선스](LICENSE)입니다. 아래 구성 요소에는 각자의 라이선스가 적용되며, 전문은 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)에 있습니다.
 
 ## 사용한 구성 요소
 
@@ -302,7 +302,7 @@ powershell -ExecutionPolicy Bypass -File store\build.ps1
 
 ## License
 
-The code in this repository is under the [MIT License](LICENSE). The components below have their own licenses.
+The code in this repository is under the [MIT License](LICENSE). The components below have their own licenses, printed in full in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 ## Components
 
