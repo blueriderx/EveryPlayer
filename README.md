@@ -149,6 +149,10 @@ powershell -ExecutionPolicy Bypass -File store\build.ps1
 $env:EVERYPLAYER_STORE_DIR = "$PWD\store\listing"; dotnet test tests\EveryPlayer.Tests --filter FullyQualifiedName~RenderTests
 ```
 
+## 라이선스
+
+이 저장소의 코드는 [MIT 라이선스](LICENSE)입니다. 아래 구성 요소에는 각자의 라이선스가 적용됩니다.
+
 ## 사용한 구성 요소
 
 - [FFmpeg](https://ffmpeg.org) (LGPL 2.1 이상)
@@ -295,6 +299,10 @@ dotnet publish src\EveryPlayer\EveryPlayer.csproj -c Release -r win-x64 -p:SelfC
 # Microsoft Store package (needs the Windows SDK; the Store signs it)
 powershell -ExecutionPolicy Bypass -File store\build.ps1
 ```
+
+## License
+
+The code in this repository is under the [MIT License](LICENSE). The components below have their own licenses.
 
 ## Components
 
