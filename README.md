@@ -1,19 +1,25 @@
 # 모든 플레이어 (EveryPlayer)
 
+**한국어** · [English](#english)
+
 음악, 영상, 인터넷 라디오, 유튜브를 작업표시줄에서 바로 조작하는 플레이어입니다. 1.1.1까지의 이름은 TaskPlayer입니다. Windows 10(2004 이상)/11 64비트용입니다.
 
-## 설치
+![작업표시줄 위에 재생목록이 열린 모든 플레이어](docs/ko-1-playlist-dark.jpg)
+
+## 다운로드와 설치
+
+**[GitHub Releases](https://github.com/blueriderx/EveryPlayer/releases/latest)** 에서 받습니다.
 
 | 파일 | 용도 |
 | --- | --- |
-| `dist\EveryPlayer-Setup-<버전>.msi` | 설치본. 관리자 권한과 .NET이 필요 없습니다. |
-| `dist\EveryPlayer.exe` | 설치 없이 실행하는 휴대용. .NET 10 데스크톱 런타임이 필요합니다. |
+| `EveryPlayer-Setup-<버전>.msi` | 설치본. 관리자 권한과 .NET이 필요 없습니다. 보통은 이 파일을 받으세요. |
+| `EveryPlayer-<버전>-portable.exe` | 설치 없이 실행하는 휴대용. [.NET 10 데스크톱 런타임](https://dotnet.microsoft.com/download/dotnet/10.0)(x64)이 필요합니다. |
 
+- **첫 실행:** 코드 서명이 없어 Windows SmartScreen 경고가 나올 수 있습니다. **추가 정보 → 실행**을 누르면 됩니다.
 - 기본 설치 위치는 `%LOCALAPPDATA%\Programs\EveryPlayer`이며 시작 메뉴에 등록됩니다.
 - 새 버전 MSI를 실행하면 실행 중인 플레이어를 닫고 업그레이드합니다. 재생목록과 설정은 유지됩니다. TaskPlayer가 설치돼 있으면 재생목록과 설정을 이어받고 대체합니다.
 - 제거: Windows 설정 → 앱 → 설치된 앱 → 모든 플레이어. 재생목록과 설정은 `%APPDATA%\EveryPlayer`에 남습니다.
 - 앱과 설치 마법사는 한글 Windows에서는 한국어, 그 외에는 영어로 나옵니다. 앱의 언어는 설정에서 바꿀 수 있고 바로 적용됩니다.
-- 코드 서명이 없어 다른 PC에서는 Windows SmartScreen 경고가 나올 수 있습니다.
 
 ## 사용법
 
@@ -100,6 +106,12 @@ Windows가 풀지 못하는 형식은 함께 들어 있는 FFmpeg가 풉니다. 
 재생목록, 음량, 재생 위치, 바 위치는 `settings.json`에 저장됩니다. 설치본은 `%APPDATA%\EveryPlayer`,
 휴대용은 실행 파일 옆(쓸 수 없으면 `%APPDATA%\EveryPlayer`)을 사용합니다. 오류는 같은 폴더의 `everyplayer.log`에 기록됩니다.
 
+## 개인정보와 후원
+
+앱은 개인정보를 수집하지 않으며, 자체 광고와 계정이 없습니다. 스트리밍을 쓸 때만 인터넷에 연결합니다. 자세한 내용은 [개인정보처리방침](https://blueriderx.github.io/EveryPlayer/privacy.html)에 있습니다.
+
+마음에 드시면 [소개 페이지](https://blueriderx.github.io/EveryPlayer/)에서 카카오페이나 토스로 커피 한 잔을 후원하실 수 있습니다 ☕
+
 ## 빌드
 
 ```powershell
@@ -139,7 +151,7 @@ $env:EVERYPLAYER_STORE_DIR = "$PWD\store\listing"; dotnet test tests\EveryPlayer
 
 ## 사용한 구성 요소
 
-- [FFmpeg](https://ffmpeg.org) (LGPL 2.1 이상): 별도 DLL로 들어 있습니다.
+- [FFmpeg](https://ffmpeg.org) (LGPL 2.1 이상)
 - [FFmpegInteropX](https://github.com/ffmpeginteropx/FFmpegInteropX) (Apache 2.0)
 - [TagLib#](https://github.com/mono/taglib-sharp) (LGPL 2.1)
 - [Microsoft WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2) (BSD 3-Clause)
@@ -148,3 +160,150 @@ $env:EVERYPLAYER_STORE_DIR = "$PWD\store\listing"; dotnet test tests\EveryPlayer
 
 - [blueriderx](https://github.com/blueriderx)
 - [Claude](https://claude.com/claude-code) (Anthropic의 AI)
+
+---
+
+<a id="english"></a>
+
+# EveryPlayer
+
+[한국어](#모든-플레이어-everyplayer) · **English**
+
+A player for music, videos, internet radio and YouTube that you control right from the taskbar. For 64-bit Windows 10 (version 2004 or later) and Windows 11. Until 1.1.1 it was called TaskPlayer.
+
+![EveryPlayer with its playlist open above the taskbar](docs/en-1-playlist-dark.jpg)
+
+## Download
+
+Get it from **[GitHub Releases](https://github.com/blueriderx/EveryPlayer/releases/latest)**.
+
+| File | For |
+| --- | --- |
+| `EveryPlayer-Setup-<version>.msi` | Installer. Needs neither administrator rights nor .NET. Most people want this one. |
+| `EveryPlayer-<version>-portable.exe` | Runs without installing. Needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64). |
+
+- **First start:** the files are not code-signed, so Windows SmartScreen may warn you. Choose **More info → Run anyway**.
+- It installs to `%LOCALAPPDATA%\Programs\EveryPlayer` and adds an entry to the Start menu.
+- Running a newer MSI closes the player and upgrades it. Your playlist and settings are kept. If TaskPlayer is installed, it is replaced and its playlist and settings are taken over.
+- To uninstall: Windows Settings → Apps → Installed apps → EveryPlayer. The playlist and settings stay in `%APPDATA%\EveryPlayer`.
+- The app and its installer are in Korean on Korean Windows and in English elsewhere. You can change the app's language in the settings at any time.
+
+## How to use it
+
+| Action | Result |
+| --- | --- |
+| ⏮ ▶ ⏭ on the taskbar player | Previous track / play or pause / next track |
+| Rightmost button of the small taskbar player | Open files and play them at once |
+| Click the title or cover on the taskbar player | Opens and closes the player window |
+| Mouse wheel over the taskbar player | Volume |
+| Drag the title sideways | Moves the player along the taskbar |
+| Right-click the taskbar player or tray icon | Menu (playback, add files or folders, settings, exit) |
+| Drop files, folders or links on either player | Adds them to the playlist |
+| Right-click → Small taskbar player | Half the width: cover, title with progress bar, and buttons |
+| Click the cover | Switches cover → bars → LED → waves → circle. The effects move with the sound, with the cover behind them |
+| Button at the top right of the title (while the cover is shown) | Switches the effect behind the title: bars → LED → waves → off |
+| Equalizer button in the title bar | 10 bands and 10 presets. Does not apply to YouTube |
+| `1×` below the progress bar | Speed from 0.5 to 2 times, at the same pitch |
+| `A-B` below the progress bar | Repeats a section: press at the start, at the end, and once more to stop |
+| Heart next to a track | Adds it to or removes it from the favorites |
+| `+` next to the playlists | New playlist. `F2` renames, `Delete` deletes |
+| Right-click a track → Add to playlist | Adds the selected tracks to another playlist |
+| Right-click a track → Edit tags | Saves title, artist, album, genre, year, number and cover to the file, also for several tracks at once |
+| Menu → Open files | Plays the chosen files at once (`Add files` only adds them to the list) |
+| Folders tab | Browse the folders on your PC and listen, independently of the playlist. `Enter` or a double-click opens or plays, `Backspace` or `Alt+↑` goes up |
+| Drag tracks in the playlist | Changes their order, also several at once. `Esc` cancels |
+| Keyboard media keys | Play, pause, previous and next |
+
+Under **Settings** (the gear button):
+
+| Setting | Result |
+| --- | --- |
+| Skip silence between tracks | Leaves out the silence at the beginning and end of music files |
+| Same loudness for all tracks | Evens out tracks of different loudness. The files are not changed |
+| Crossfade | Overlaps the end of a music file and the start of the next by 1 to 12 seconds |
+| Let long titles flow | A title that does not fit on the taskbar player moves sideways while playing |
+| Show file names instead of titles | Shows file names without the extension, except for streams and cue tracks |
+
+Shuffle, repeat, the sleep timer, cover colors, the player's width and position, starting with Windows and the file types are there too.
+
+Drag the edges of the player window to any size. When narrow, its parts are stacked; when wide (760 or more), the cover and the lists are side by side. It remembers its place and size; `Reset player position` puts it back. Minimizing or closing sends it to the tray and playback goes on (YouTube pauses).
+
+Keyboard: `Space` play or pause, `X`/`C`/`Z` slower, faster, normal speed, `[` `]` `\` start, end and clear a section, `Enter` play the selected track, `Delete` remove from the list (the file is not deleted), `Ctrl+←/→` skip 5 seconds, `Ctrl+F` search, `Ctrl+L` lyrics, `Ctrl+V` add a link, `Alt+↑/↓` move a track, `F11` maximize or full screen, `Esc` leave full screen.
+
+## Streaming
+
+One box in the **Streaming** tab does it all.
+
+- **Radio:** search by name or pick a popular station. The list comes from [radio-browser.info](https://www.radio-browser.info), where anyone can add stations, so some addresses may be out of date.
+- **Stream address:** paste an http(s) address (mp3, aac, HLS, pls, m3u).
+- **YouTube:** paste or drop a link to a video or playlist. It plays in YouTube's official embedded player, so ads may appear, and it stops when you close the window. Videos that may not be played in other apps do not play. Needs WebView2, which Windows 11 includes.
+
+Lyrics come from a `.lrc` file with the same name as the music file, or else from the mp3 (ID3v2.3/2.4) or flac file itself. The app does not look for them on the internet. Timed lyrics follow the song, and clicking a line jumps to it.
+
+## Explorer menu and file types
+
+Right-click music files or folders for **Play with EveryPlayer**, **Play next in EveryPlayer** and **Add to EveryPlayer playlist**. On Windows 11 they are under **Show more options** (`Shift+F10`).
+
+| Version | Registered |
+| --- | --- |
+| Installer | While installing; removed when you uninstall. |
+| Portable | When you turn on **File Explorer menu and file types** in the settings; removed when you turn it off. |
+| Store | By Windows. The menu appears only for files whose default player is EveryPlayer, and not for folders. |
+
+This does not change your default player. To do that, use **Set as default player** in the settings.
+
+## Supported formats
+
+| Kind | Extensions |
+| --- | --- |
+| Music | mp3, flac, wav, m4a, aac, wma, ogg, opus, oga, spx, m4b, m4r, mka, weba, ape, wv, tta, tak, mpc, shn, dsf, dff, aiff, aif, aifc, caf, au, snd, w64, rf64, voc, mp2, mpga, ac3, eac3, dts, amr, 3ga, ra |
+| Video | mp4, m4v, mkv, webm, avi, mov, wmv, asf, flv, f4v, m2ts, mpg, mpeg, vob, 3gp, 3g2, ogv, rm, rmvb, divx (ts and mts only when opened directly) |
+| Playlists | m3u, m3u8, pls, cue, xspf, wpl |
+
+Formats that Windows cannot decode are decoded by the included FFmpeg, so no extra codecs are needed. DRM-protected files, MIDI and tracker music do not play.
+
+## Command line
+
+`EveryPlayer.exe [files, folders, addresses…] [--play-next | --add] [--play-pause] [--next] [--prev] [--show] [--exit]`
+
+Files play at once. `--play-next` puts them after the current track and `--add` at the end of the list. If the player is already running, it receives the command.
+
+## Settings file
+
+The playlist, volume and positions are saved in `settings.json`: in `%APPDATA%\EveryPlayer` for the installed version, and next to the program for the portable one (or in `%APPDATA%\EveryPlayer` if it cannot write there). Errors are logged to `everyplayer.log` in the same folder.
+
+## Privacy and support
+
+The app collects no personal information and has no ads or accounts of its own. It connects to the internet only for streaming. See the [privacy policy](https://blueriderx.github.io/EveryPlayer/privacy.html#en).
+
+If you like it, you can [buy me a coffee ☕](https://buymeacoffee.com/blueriderxm).
+
+## Build
+
+Needs the .NET 10 SDK. The results go to the `dist` folder. The version is `Version` in `Directory.Build.props`.
+
+```powershell
+# Tests
+dotnet test EveryPlayer.slnx -c Release
+
+# Installer
+powershell -ExecutionPolicy Bypass -File installer\build.ps1
+
+# Portable version
+dotnet publish src\EveryPlayer\EveryPlayer.csproj -c Release -r win-x64 -p:SelfContained=false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=embedded -o dist
+
+# Microsoft Store package (needs the Windows SDK; the Store signs it)
+powershell -ExecutionPolicy Bypass -File store\build.ps1
+```
+
+## Components
+
+- [FFmpeg](https://ffmpeg.org) (LGPL 2.1 or later)
+- [FFmpegInteropX](https://github.com/ffmpeginteropx/FFmpegInteropX) (Apache 2.0)
+- [TagLib#](https://github.com/mono/taglib-sharp) (LGPL 2.1)
+- [Microsoft WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2) (BSD 3-Clause)
+
+## Contributors
+
+- [blueriderx](https://github.com/blueriderx)
+- [Claude](https://claude.com/claude-code) (AI by Anthropic)
