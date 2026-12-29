@@ -36,8 +36,8 @@
   .qrs { display: flex; flex-wrap: wrap; gap: 1.5rem; }
   .qrs figure { margin: 0; text-align: center; }
   .qrs img { display: block; border-radius: 8px; }
-  .phone { display: none; }
-  @media (hover: none) and (pointer: coarse) { .phone { display: block; } .desk { display: none; } } /* a phone cannot scan its own screen */
+  .phone.get { display: none; }
+  @media (hover: none) and (pointer: coarse) { .phone.get { display: flex; } .desk { display: none; } } /* a phone cannot scan its own screen */
   main { scroll-margin-top: 100vh; } /* #ko and #en pick the language; stay at the top */
   [data-lang=ko] #en, [data-lang=en] #ko { display: none; }
   @media (max-width: 40rem) {
@@ -48,8 +48,8 @@
   }
 </style>
 <script>
-  // One language at a time: #ko or #en, otherwise the browser's language.
-  const setLang = () => { const h = location.hash.slice(1), l = h === 'ko' || h === 'en' ? h : navigator.language.startsWith('ko') ? 'ko' : 'en'; document.documentElement.dataset.lang = l; document.documentElement.lang = l; };
+  // One language at a time: #ko or #en (also #ko-support, #en-support), otherwise the browser's language.
+  const setLang = () => { const h = location.hash.slice(1, 3), l = h === 'ko' || h === 'en' ? h : navigator.language.startsWith('ko') ? 'ko' : 'en'; document.documentElement.dataset.lang = l; document.documentElement.lang = l; };
   setLang(); addEventListener('hashchange', setLang);
 </script>
 </head>
@@ -67,6 +67,7 @@
 <div class="get">
   <a href="https://github.com/blueriderx/EveryPlayer/releases/latest">GitHub에서 다운로드</a>
   <a href="https://apps.microsoft.com/detail/9N933W2KGWZT">Microsoft Store에서 받기</a>
+  <a href="#ko-support">☕ 커피 한 잔 후원</a>
 </div>
 <p class="note">Windows 10(2004 이상)과 Windows 11 64비트용입니다. GitHub에서는 <b>EveryPlayer-Setup</b>으로 시작하는 파일을 받으세요. 코드 서명이 없어 처음 실행할 때 Windows 경고가 나오면 <b>추가 정보 → 실행</b>을 누르면 됩니다. 스토어 페이지는 등록이 끝나면 열립니다.</p>
 
@@ -85,8 +86,8 @@
 <h2>지원 형식</h2>
 <p>mp3, flac, wav, m4a, ogg, opus, ape, dsf, mp4, mkv, webm, avi 등 60가지가 넘는 형식을 추가 코덱 없이 재생합니다.</p>
 
-<h2>☕ 커피 한 잔 후원하기</h2>
-<p class="phone"><a href="https://qr.kakaopay.com/2810060111426499510029069c402730">카카오페이로 후원</a></p>
+<h2 id="ko-support">☕ 커피 한 잔 후원하기</h2>
+<p class="phone get"><a href="https://qr.kakaopay.com/2810060111426499510029069c402730">카카오페이로 후원</a></p>
 <div class="desk">
 <p>휴대폰 카메라로 찍어 주세요.</p>
 <div class="qrs">
@@ -114,6 +115,7 @@
 <div class="get">
   <a href="https://github.com/blueriderx/EveryPlayer/releases/latest">Download from GitHub</a>
   <a href="https://apps.microsoft.com/detail/9N933W2KGWZT">Get it from the Microsoft Store</a>
+  <a href="https://buymeacoffee.com/blueriderxm">☕ Buy me a coffee</a>
 </div>
 <p class="note">For 64-bit Windows 10 (version 2004 or later) and Windows 11. On GitHub, choose the file that starts with <b>EveryPlayer-Setup</b>. It is not code-signed, so if Windows warns you the first time, choose <b>More info → Run anyway</b>. The Store page opens once the app has been published there.</p>
 
@@ -132,8 +134,8 @@
 <h2>Supported formats</h2>
 <p>Plays more than 60 formats without extra codecs, including mp3, flac, wav, m4a, ogg, opus, ape, dsf, mp4, mkv, webm and avi.</p>
 
-<h2>☕ Support</h2>
-<p><a href="https://buymeacoffee.com/blueriderxm">Buy me a coffee</a></p>
+<h2 id="en-support">☕ Support</h2>
+<p>If you like the app, you can <a href="https://buymeacoffee.com/blueriderxm">buy me a coffee</a>.</p>
 
 <footer>
   <a href="privacy.html#en">Privacy policy</a>

@@ -110,7 +110,7 @@ Windows가 풀지 못하는 형식은 함께 들어 있는 FFmpeg가 풉니다. 
 
 앱은 개인정보를 수집하지 않으며, 자체 광고와 계정이 없습니다. 스트리밍을 쓸 때만 인터넷에 연결합니다. 자세한 내용은 [개인정보처리방침](https://blueriderx.github.io/EveryPlayer/privacy.html)에 있습니다.
 
-마음에 드시면 [소개 페이지](https://blueriderx.github.io/EveryPlayer/)에서 카카오페이나 토스로 커피 한 잔을 후원하실 수 있습니다 ☕
+마음에 드시면 커피 한 잔을 후원하실 수 있습니다 ☕ [카카오페이·토스 QR](https://blueriderx.github.io/EveryPlayer/#ko-support) · [카카오페이 링크(휴대폰)](https://qr.kakaopay.com/2810060111426499510029069c402730) · [Buy me a coffee](https://buymeacoffee.com/blueriderxm)
 
 ## 빌드
 
