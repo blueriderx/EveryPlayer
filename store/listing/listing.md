@@ -14,6 +14,12 @@
 
 **짧은 설명**: 음악, 영상, 라디오, 유튜브를 작업표시줄에서 바로 재생하는 플레이어.
 
+**이번 버전의 새로운 기능** (1.1.2)
+
+- 영상이나 게임을 전체화면으로 볼 때 작업표시줄 플레이어가 숨습니다.
+- 자동으로 숨는 작업표시줄을 플레이어가 바로 따라갑니다.
+- 설정의 정보 항목에서 라이선스를 볼 수 있습니다.
+
 **제품 기능**
 - 작업표시줄에서 재생, 일시정지, 이전 곡, 다음 곡
 - 마우스 휠로 음량 조절
@@ -47,6 +53,12 @@ Click the player on the taskbar to open its window, and drag the edges to any si
 It opens more than 60 file types without extra codecs. The app has no ads and no accounts, and connects to the internet only for streaming. YouTube videos play in YouTube's embedded player, which may show YouTube's ads.
 
 **Short description**: Music, videos, radio and YouTube, controlled right from your taskbar.
+
+**What's new in this version** (1.1.2)
+
+- The player on the taskbar hides while a video or game is shown full screen.
+- The player moves together with a taskbar that hides automatically.
+- The licenses can be read in the settings, under About.
 
 **Product features**
 - Play, pause, previous and next from the taskbar
