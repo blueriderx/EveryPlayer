@@ -8,14 +8,15 @@
 
 ## 다운로드와 설치
 
-**[GitHub Releases](https://github.com/blueriderx/EveryPlayer/releases/latest)** 에서 받습니다.
+- **[Microsoft Store](https://apps.microsoft.com/detail/9N933W2KGWZT)**: 가장 간단한 방법입니다. Windows 경고가 없고 업데이트가 자동으로 설치됩니다.
+- **[GitHub Releases](https://github.com/blueriderx/EveryPlayer/releases/latest)**: 아래 파일을 직접 받습니다.
 
 | 파일 | 용도 |
 | --- | --- |
-| `EveryPlayer-Setup-<버전>.msi` | 설치본. 관리자 권한과 .NET이 필요 없습니다. 보통은 이 파일을 받으세요. |
+| `EveryPlayer-Setup-<버전>.msi` | 설치본. 관리자 권한과 .NET이 필요 없습니다. 둘 중 고민되면 이 파일을 받으세요. |
 | `EveryPlayer-<버전>-portable.exe` | 설치 없이 실행하는 휴대용. [.NET 10 데스크톱 런타임](https://dotnet.microsoft.com/download/dotnet/10.0)(x64)이 필요합니다. |
 
-- **첫 실행:** 코드 서명이 없어 Windows SmartScreen 경고가 나올 수 있습니다. **추가 정보 → 실행**을 누르면 됩니다.
+- **첫 실행:** GitHub에서 받은 파일은 코드 서명이 없어 Windows SmartScreen 경고가 나올 수 있습니다. **추가 정보 → 실행**을 누르면 됩니다.
 - 기본 설치 위치는 `%LOCALAPPDATA%\Programs\EveryPlayer`이며 시작 메뉴에 등록됩니다.
 - 새 버전 MSI를 실행하면 실행 중인 플레이어를 닫고 업그레이드합니다. 재생목록과 설정은 유지됩니다. TaskPlayer가 설치돼 있으면 재생목록과 설정을 이어받고 대체합니다.
 - 제거: Windows 설정 → 앱 → 설치된 앱 → 모든 플레이어. 재생목록과 설정은 `%APPDATA%\EveryPlayer`에 남습니다.
@@ -179,14 +180,15 @@ A player for music, videos, internet radio and YouTube that you control right fr
 
 ## Download
 
-Get it from **[GitHub Releases](https://github.com/blueriderx/EveryPlayer/releases/latest)**.
+- **[Microsoft Store](https://apps.microsoft.com/detail/9N933W2KGWZT)**: the easiest way, without Windows warnings and with automatic updates.
+- **[GitHub Releases](https://github.com/blueriderx/EveryPlayer/releases/latest)**: the files below.
 
 | File | For |
 | --- | --- |
-| `EveryPlayer-Setup-<version>.msi` | Installer. Needs neither administrator rights nor .NET. Most people want this one. |
+| `EveryPlayer-Setup-<version>.msi` | Installer. Needs neither administrator rights nor .NET. If unsure, take this one. |
 | `EveryPlayer-<version>-portable.exe` | Runs without installing. Needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64). |
 
-- **First start:** the files are not code-signed, so Windows SmartScreen may warn you. Choose **More info → Run anyway**.
+- **First start:** the files from GitHub are not code-signed, so Windows SmartScreen may warn you. Choose **More info → Run anyway**.
 - It installs to `%LOCALAPPDATA%\Programs\EveryPlayer` and adds an entry to the Start menu.
 - Running a newer MSI closes the player and upgrades it. Your playlist and settings are kept. If TaskPlayer is installed, it is replaced and its playlist and settings are taken over.
 - To uninstall: Windows Settings → Apps → Installed apps → EveryPlayer. The playlist and settings stay in `%APPDATA%\EveryPlayer`.
